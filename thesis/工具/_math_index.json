@@ -1,0 +1,186 @@
+[
+ {
+  "i": 1,
+  "text": "fBPFO=Z21-dDcosαfr"
+ },
+ {
+  "i": 2,
+  "text": "fBPFI=Z21+dDcosαfr"
+ },
+ {
+  "i": 3,
+  "text": "fBSF=D2d1-dDcosα2fr"
+ },
+ {
+  "i": 4,
+  "text": "fFTF=121-dDcosαfr"
+ },
+ {
+  "i": 5,
+  "text": "xt = kAk, ht - kT + nt"
+ },
+ {
+  "i": 6,
+  "text": "h(t)=e-βtsin2πfntu(t)"
+ },
+ {
+  "i": 7,
+  "text": "Hx(t)=1π P.V.-∞+∞x(τ)t-τ dτ"
+ },
+ {
+  "i": 8,
+  "text": "ν=ffr"
+ },
+ {
+  "i": 9,
+  "text": "PS(x,y)≠PT(x,y)"
+ },
+ {
+  "i": 10,
+  "text": "xm[n]=x[mS+n], n=0,1,⋯,W-1"
+ },
+ {
+  "i": 11,
+  "text": "M=N-WS+1"
+ },
+ {
+  "i": 12,
+  "text": "z[n]=x[n]+jHx[n]"
+ },
+ {
+  "i": 13,
+  "text": "e[n]=|z[n]|=x2[n]+Hx2[n]"
+ },
+ {
+  "i": 14,
+  "text": "E[k]=n=0W-1e[n] e-j2πkn/W, k=0,1,⋯,W2"
+ },
+ {
+  "i": 15,
+  "text": "fr=nr60"
+ },
+ {
+  "i": 16,
+  "text": "ν=ffr"
+ },
+ {
+  "i": 17,
+  "text": "S[k]=Eνkfr, νk=k Δν, k=0,1,⋯,K-1"
+ },
+ {
+  "i": 18,
+  "text": "S[k]=S[k]i=0K-1S2[i]+ϵ"
+ },
+ {
+  "i": 19,
+  "text": "ui=Wp S[iP:iP+P]+bp, i=0,1,⋯,KP-1"
+ },
+ {
+  "i": 20,
+  "text": "hi=ui+pi, i=0,1,⋯,31"
+ },
+ {
+  "i": 21,
+  "text": "H=[c; h0; h1; ⋯; h31]"
+ },
+ {
+  "i": 22,
+  "text": "Attention(Q,K,V)=softmaxQK⊤dkV"
+ },
+ {
+  "i": 23,
+  "text": "MultiHead(H)=Concathead1,⋯,headhWO"
+ },
+ {
+  "i": 24,
+  "text": "FFN(x)=W2 GELU(W1x+b1)+b2"
+ },
+ {
+  "i": 25,
+  "text": "LN(x)=γ⊙x-μσ2+ϵ+β"
+ },
+ {
+  "i": 26,
+  "text": "H′=LNH+MultiHead(H)"
+ },
+ {
+  "i": 27,
+  "text": "H′′=LNH′+FFN(H′)"
+ },
+ {
+  "i": 28,
+  "text": "z=H0(2)"
+ },
+ {
+  "i": 29,
+  "text": "y=Wc LN(z)+bc"
+ },
+ {
+  "i": 30,
+  "text": "L=-1Bi=1Bc=13yiclogyic"
+ },
+ {
+  "i": 31,
+  "text": "DStr→参数更新,  DSval→轮次选择,  DT→仅最终评估"
+ },
+ {
+  "i": 32,
+  "text": "B(t)=c=1C b∈Kc(t)Xc,b,  Kc(t)⊂Bc, Kc(t)=K, Xc,b=N"
+ },
+ {
+  "i": 33,
+  "text": "B(t)=C×K×N"
+ },
+ {
+  "i": 34,
+  "text": "S[k]=S[k]+ϵ ξk,  ξk∼N(0,1)"
+ },
+ {
+  "i": 35,
+  "text": "S[k]=(1+δ) S[k]"
+ },
+ {
+  "i": 36,
+  "text": "S[k]=S[k]+c"
+ },
+ {
+  "i": 37,
+  "text": "S[k]=S(k-κ) mod K"
+ },
+ {
+  "i": 38,
+  "text": "S[k]=0,  k∈[k0, k0+w)"
+ },
+ {
+  "i": 39,
+  "text": "S[k]=S[k]i=0K-1S2[i]+ϵ0"
+ },
+ {
+  "i": 40,
+  "text": "BS∩BT=∅"
+ },
+ {
+  "i": 41,
+  "text": "θ*=g∇θLθ;DStr, DSval"
+ },
+ {
+  "i": 42,
+  "text": "Acc=NcorrectN"
+ },
+ {
+  "i": 43,
+  "text": "Recallc=NchitNc"
+ },
+ {
+  "i": 44,
+  "text": "F1macro=1Cc=1C2Pc RecallcPc+Recallc"
+ },
+ {
+  "i": 45,
+  "text": "MMD2(X,Y)=1m2i,i′=1mk(xi,xi′)+1n2j,j′=1nk(yj,yj′)-2mni=1mj=1nk(xi,yj)"
+ },
+ {
+  "i": 46,
+  "text": "k(a,b)=exp-‖a-b‖22σ2"
+ }
+]

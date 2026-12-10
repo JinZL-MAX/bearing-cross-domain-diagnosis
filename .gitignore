@@ -1,0 +1,57 @@
+# ============ 公开数据集（体积巨大，请从原始来源下载）============
+Paderborn_DATASET/
+CWRU/CWRU_DATASET/
+*.mat
+*.MAT
+
+# ============ 缓存 / 中间数组（可由脚本重新生成）============
+_cache/
+*.npz
+*.npy
+
+# ============ 模型权重与训练产物 ============
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# ============ Python ============
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# ============ 论文正文与小论文（未发表，仅保留在本地）============
+# 说明：公开仓库只放实验代码、作图脚本与插图，论文正文不进版本控制
+thesis/正文源文件/
+thesis/小论文/
+thesis/归档/
+thesis/参考文献/
+thesis/论文_全文.docx
+thesis/00_论文结构.md
+thesis/README.md
+
+# ============ 文献原文 PDF / 他人论文（版权原因不入库）============
+*.pdf
+*.PDF
+文献  tf+跨域/*.docx
+
+# ============ 敏感信息 ============
+thesis/工具/_zotero_key.txt
+*.key
+.env
+.env.*
+
+# ============ 工具 / 临时文件 ============
+.acl-recovery/
+.tmp/
+.zotero-bridge/
+.vscode/
+*.xpi
+~$*
+*.bak
+Thumbs.db
+desktop.ini
+*.exe

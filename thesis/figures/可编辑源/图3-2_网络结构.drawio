@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" modified="2026-11-29T00:00:00.000Z" agent="DSH" version="24.0.0" type="device">
+  <diagram name="网络结构图" id="network-1">
+    <mxGraphModel dx="900" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="inp" value="输入（包络阶次谱，256点）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="80" width="300" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="patch" value="一维卷积 patch 嵌入&lt;br&gt;kernel=8，stride=8，输出维度 128&lt;br&gt;得到 32 个 patch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="155" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pos" value="位置编码&lt;br&gt;（可学习）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="590" y="165" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls" value="拼接类别标记 [CLS]&lt;br&gt;序列长度 33" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="255" width="300" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="enc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="340" width="360" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="enc_label" value="Transformer 编码器 × 2（每层结构如下）" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="340" width="360" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b1" value="多头自注意力（4 头，d=128）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="380" width="260" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="残差相加  ⊕" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="425" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="LayerNorm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="465" width="260" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="前馈网络（GELU，隐层 256 维）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="508" width="260" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="残差相加  ⊕" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="553" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="LayerNorm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="593" width="260" height="33" as="geometry" />
+        </mxCell>
+
+        <mxCell id="take" value="取 [CLS] 位置输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="700" width="300" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="norm" value="LayerNorm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="260" y="775" width="300" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc" value="全连接层（128 → 3）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="845" width="300" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out" value="健康 / 内圈 / 外圈" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="920" width="300" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="inp" target="patch"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="pos" target="patch"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="patch" target="cls"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="cls" target="enc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="enc" target="take"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="take" target="norm"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="norm" target="fc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="fc" target="out"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
