@@ -26,7 +26,12 @@ venv/
 # ============ 论文正文与小论文（未发表，仅保留在本地）============
 # 说明：公开仓库只放实验代码、作图脚本与插图，论文正文不进版本控制
 thesis/正文源文件/
-thesis/小论文/
+# 小论文：只入库 md 源文件，docx 与中间产物不入库
+thesis/小论文/*.docx
+thesis/小论文/_eq/
+thesis/小论文/_*.py
+thesis/小论文/*.bak
+thesis/小论文/*.bak2
 thesis/归档/
 thesis/参考文献/
 thesis/论文_全文.docx
